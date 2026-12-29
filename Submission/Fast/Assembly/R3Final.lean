@@ -4,18 +4,18 @@ import Submission.Fast.HL.DkC
 import Submission.Fast.Assembly.R3Err
 
 /-!
-# Final Assembly for LM08-R5: `SolvedInTime ((48235089 : Rat) / 100000000)` (`= 0.48235089`)
+# Final Assembly for LM08-R5: `SolvedInTime ((4823508896 : Rat) / 10000000000)` (`= 0.4823508896`)
 
 Self-contained top-level assembly for the two-pillar Harmonic Sketch + zero-regime asymmetric join solver:
 - `r3DkS := comp dpkC`: exact 0/1-knapsack DP for small inputs (`25 * x.bits < 12 * n`,
-  rate `12/25 = 0.48 < 0.48235089`).
+  rate `12/25 = 0.48 < 0.4823508896`).
 - `r3MainS`: Harmonic Sketch Estimator (`Harmonic/*`, `HL/Hs*`) paired with our zero-regime,
   zero-kink `dp`-balanced asymmetric `(j₁ ≠ j₂, m₁)` Liu §5 Oriented Join (`Liu5/*`, `HL/Liu5*`)
   at `μ = 1/3` (`m = n / 3`, `f = n - 3m ∈ {0, 1, 2}`, `e₁ = 0`) for large inputs (`12 * n ≤ 25 * x.bits`,
-  giving `wordLength n x.bits ≥ 5.92 * n + 7`, rate `r3AC = 4823508895 / 10000000000 < 48235089 / 100000000`).
+  giving `wordLength n x.bits ≥ 5.92 * n + 7`, rate `r3AC = 4823508895 / 10000000000 < 4823508896 / 10000000000`).
 - `dpS j (dpSplit r3MainS r3DkS)`: wrapped in the brute-force dispatcher for `n < 2^(100*j)` or
   `x.bits > 2^(n/2^28)` (where `n < N(c)` for any polynomial bit bound `x.bits ≤ n^c`).
-- `r3_solved : BigOSpeedrun.SubsetSum.SolvedInTime ((48235089 : Rat) / 100000000)`.
+- `r3_solved : BigOSpeedrun.SubsetSum.SolvedInTime ((4823508896 : Rat) / 10000000000)`.
 -/
 
 open BigOSpeedrun.SubsetSum SS.Prob SS.Prob.Prog Finset Filter Topology
@@ -197,8 +197,8 @@ private theorem r3_final_of (j : ℕ) (s : Stmt) (C : ℕ → ℕ)
         Hl (brE (wordLength n x.bits) (brMi x) ρ) s m (runP (p n x) ρ 0).1 (C n))
     (herr : ∀ (n : ℕ) (x : Instance n), 2 ^ (100 * j) ≤ n → x.bits ≤ 2 ^ (n / 2 ^ 32) →
       E (p n x) (fun v => if (v = true ↔ x.yes) then 0 else 1) ≤ 1 / 3)
-    (hbig : ∀ D, BigO (fun n => D * (n + 1) + (if n < 2 ^ (100 * j) then r3TmFB n else C n)) ((48235089 : Rat) / 100000000)) :
-    BigOSpeedrun.SubsetSum.SolvedInTime ((48235089 : Rat) / 100000000) := by
+    (hbig : ∀ D, BigO (fun n => D * (n + 1) + (if n < 2 ^ (100 * j) then r3TmFB n else C n)) ((4823508896 : Rat) / 10000000000)) :
+    BigOSpeedrun.SubsetSum.SolvedInTime ((4823508896 : Rat) / 10000000000) := by
   classical
   have haIn : 2200 < brA := by rw [brA_eq]; norm_num
   have hEA : (2300 : ℕ) ≤ brA := by rw [brA_eq]
@@ -284,8 +284,8 @@ private theorem r3_final_of (j : ℕ) (s : Stmt) (C : ℕ → ℕ)
             omega)
       simp only [key, Option.isSome_some]
 
-/-- **`LM08-R5` Main Theorem: `BigOSpeedrun.SubsetSum.SolvedInTime ((48235089 : Rat) / 100000000)` (`= 0.48235089`)**. -/
-theorem r3_solved : BigOSpeedrun.SubsetSum.SolvedInTime ((48235089 : Rat) / 100000000) := by
+/-- **`LM08-R5` Main Theorem: `BigOSpeedrun.SubsetSum.SolvedInTime ((4823508896 : Rat) / 10000000000)` (`= 0.4823508896`)**. -/
+theorem r3_solved : BigOSpeedrun.SubsetSum.SolvedInTime ((4823508896 : Rat) / 10000000000) := by
   classical
   obtain ⟨N1, hN1⟩ := r3_er_main
   obtain ⟨N_env, hNenv100, hEnv_all⟩ := r3_hsEnv_ev
