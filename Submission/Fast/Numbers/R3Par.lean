@@ -6,16 +6,16 @@ import Submission.Fast.HL.Liu5Dec
 import Submission.Fast.HL.Liu5Mitm
 
 /-!
-# LM08-R5 Parameters, Word-Size Bounds, `HsEnv` Construction, and Time Rates (`48235089 / 100000000 = 0.48235089`)
+# LM08-R5 Parameters, Word-Size Bounds, `HsEnv` Construction, and Time Rates (`4823508896 / 10000000000 = 0.4823508896`)
 
-Self-contained numerics module for the modular `LM08-R5` (`0.48235089`) assembly combining:
+Self-contained numerics module for the modular `LM08-R5` (`0.4823508896`) assembly combining:
 - Pillar A (`Harmonic/*`, `HL/Hs*`): Harmonic Sketch Estimator (`hsEstProg`, `hsChkC`) with
   `F_hs n = 11*n/5`, `Qmod n = 2^(4*(log2 n + 1))`, `LmR3 n = 4823508895*n/10000000000`, `TRecR3 n = 3*n`,
   and single-target error `U_hs n = 2^(-5e-9 n)`.
 - Pillar B (`Liu5/*`, `HL/Liu5*`): Zero-regime, zero-kink `dp`-balanced asymmetric `(j₁ ≠ j₂, m₁)` Liu §5 Join
   (`m = n / 3`, `L0 = 523223092*n/1000000000 + 1`, `capR3 n = 2^(482350889*n/1000000000 + 1)`,
   high-deficiency MITM threshold `l5CapMitm n = 2^(m - 18*n/1000)`).
-- Dispatcher split `12 * n ≤ 25 * x.bits` (`0.48 < 0.48235089` for DP, `w ≥ 5.92 * n + 7` for main).
+- Dispatcher split `12 * n ≤ 25 * x.bits` (`0.48 < 0.4823508896` for DP, `w ≥ 5.92 * n + 7` for main).
 -/
 
 open Filter Topology Finset BigOSpeedrun.SubsetSum
@@ -749,7 +749,7 @@ theorem r3_hsEnv_ev :
       hDCls_le := by omega
       hRPh_le := by omega }
 
-/-! ## 6. Asymptotic Time Rate Calculus for `48235089 / 100000000` (`= 0.48235089`) -/
+/-! ## 6. Asymptotic Time Rate Calculus for `4823508896 / 10000000000` (`= 0.4823508896`) -/
 
 def r3TmE (f : ℕ → ℝ) (a : ℝ) : Prop := ∀ ε > 0, ∀ᶠ n : ℕ in atTop, f n ≤ (2 : ℝ) ^ ((a + ε) * n)
 def r3TmN (f : ℕ → ℕ) (a : ℝ) : Prop := r3TmE (fun n => (f n : ℝ)) a
@@ -863,36 +863,36 @@ theorem r3TmN_two_pow_lin (x : ℕ → ℕ) (K A B C : ℕ) (hK : 0 < K)
     _ ≤ (2 : ℝ) ^ (((A : ℝ) / K + ε / 2) * n) * (2 : ℝ) ^ (ε / 2 * n) := by gcongr
     _ = (2 : ℝ) ^ (((A : ℝ) / K + ε) * n) := by rw [← Real.rpow_add (by norm_num)]; ring_nf
 
-/-- Target rate ceiling for `LM08-R5`: `4823508895 / 10000000000 < 48235089 / 100000000 = 0.48235089`. -/
+/-- Target rate ceiling for `LM08-R5`: `4823508895 / 10000000000 < 4823508896 / 10000000000 = 0.4823508896`. -/
 noncomputable def r3AC : ℝ := 4823508895 / 10000000000
 
-theorem r3AC_lt : r3AC < 48235089 / 100000000 := by unfold r3AC; norm_num
+theorem r3AC_lt : r3AC < 4823508896 / 10000000000 := by unfold r3AC; norm_num
 
-theorem r3_bigO_of {T : ℕ → ℕ} {a : ℝ} (hT : r3TmN T a) (ha : a < 48235089 / 100000000) :
-    BigOSpeedrun.SubsetSum.BigO T ((48235089 : Rat) / 100000000) := by
-  have hε : 0 < (48235089 : ℝ) / 100000000 - a := by linarith
+theorem r3_bigO_of {T : ℕ → ℕ} {a : ℝ} (hT : r3TmN T a) (ha : a < 4823508896 / 10000000000) :
+    BigOSpeedrun.SubsetSum.BigO T ((4823508896 : Rat) / 10000000000) := by
+  have hε : 0 < (4823508896 : ℝ) / 10000000000 - a := by linarith
   obtain ⟨N, hN⟩ := eventually_atTop.mp (hT _ hε)
-  refine ⟨1 + ∑ i ∈ Finset.range N, T i ^ 100000000, fun n _ => ?_⟩
-  have hnum : ((48235089 : ℚ) / 100000000).num.toNat = 48235089 := by norm_num
-  have hden : ((48235089 : ℚ) / 100000000).den = 100000000 := by norm_num
+  refine ⟨1 + ∑ i ∈ Finset.range N, T i ^ 312500000, fun n _ => ?_⟩
+  have hnum : ((4823508896 : ℚ) / 10000000000).num.toNat = 150734653 := by norm_num
+  have hden : ((4823508896 : ℚ) / 10000000000).den = 312500000 := by norm_num
   rw [hnum, hden]
   by_cases hn : n < N
-  · have h1 : T n ^ 100000000 ≤ ∑ i ∈ Finset.range N, T i ^ 100000000 :=
-      Finset.single_le_sum (f := fun i => T i ^ 100000000) (fun _ _ => Nat.zero_le _) (Finset.mem_range.mpr hn)
-    have h2 : 1 ≤ 2 ^ (48235089 * n) := Nat.one_le_two_pow
-    calc T n ^ 100000000 ≤ (1 + ∑ i ∈ Finset.range N, T i ^ 100000000) * 1 := by omega
+  · have h1 : T n ^ 312500000 ≤ ∑ i ∈ Finset.range N, T i ^ 312500000 :=
+      Finset.single_le_sum (f := fun i => T i ^ 312500000) (fun _ _ => Nat.zero_le _) (Finset.mem_range.mpr hn)
+    have h2 : 1 ≤ 2 ^ (150734653 * n) := Nat.one_le_two_pow
+    calc T n ^ 312500000 ≤ (1 + ∑ i ∈ Finset.range N, T i ^ 312500000) * 1 := by omega
       _ ≤ _ := Nat.mul_le_mul_left _ h2
   · have h := hN n (by omega)
-    rw [show a + ((48235089 : ℝ) / 100000000 - a) = 48235089 / 100000000 by ring] at h
-    have hpow : (T n : ℝ) ^ 100000000 ≤ ((2 : ℝ) ^ ((48235089 : ℝ) / 100000000 * n)) ^ 100000000 := pow_le_pow_left₀ (by positivity) h 100000000
+    rw [show a + ((4823508896 : ℝ) / 10000000000 - a) = 4823508896 / 10000000000 by ring] at h
+    have hpow : (T n : ℝ) ^ 312500000 ≤ ((2 : ℝ) ^ ((4823508896 : ℝ) / 10000000000 * n)) ^ 312500000 := pow_le_pow_left₀ (by positivity) h 100000000
     rw [← Real.rpow_natCast ((2 : ℝ) ^ _), ← Real.rpow_mul (by norm_num)] at hpow
-    have e : (48235089 : ℝ) / 100000000 * n * (100000000 : ℕ) = ((48235089 * n : ℕ) : ℝ) := by push_cast; ring
+    have e : (4823508896 : ℝ) / 10000000000 * n * (312500000 : ℕ) = ((150734653 * n : ℕ) : ℝ) := by push_cast; ring
     rw [e, Real.rpow_natCast] at hpow
-    have : T n ^ 100000000 ≤ 2 ^ (48235089 * n) := by exact_mod_cast hpow
-    calc T n ^ 100000000 ≤ 1 * 2 ^ (48235089 * n) := by omega
+    have : T n ^ 312500000 ≤ 2 ^ (150734653 * n) := by exact_mod_cast hpow
+    calc T n ^ 312500000 ≤ 1 * 2 ^ (150734653 * n) := by omega
       _ ≤ _ := Nat.mul_le_mul_right _ (by omega)
 
-/-! ## 7. Rate Bounds for All `LM08-R5` Subroutines (`≤ r3AC < 48235089 / 100000000`) -/
+/-! ## 7. Rate Bounds for All `LM08-R5` Subroutines (`≤ r3AC < 4823508896 / 10000000000`) -/
 
 theorem r3TmN_capR3 : r3TmN capR3 r3AC :=
   r3TmN_le (by unfold r3AC; norm_num)
