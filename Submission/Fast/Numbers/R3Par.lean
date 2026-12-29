@@ -880,8 +880,10 @@ theorem r3_bigO_of {T : ℕ → ℕ} {a : ℝ} (hT : r3TmN T a) (ha : a < 482350
   · have h1 : T n ^ 312500000 ≤ ∑ i ∈ Finset.range N, T i ^ 312500000 :=
       Finset.single_le_sum (f := fun i => T i ^ 312500000) (fun _ _ => Nat.zero_le _) (Finset.mem_range.mpr hn)
     have h2 : 1 ≤ 2 ^ (150734653 * n) := Nat.one_le_two_pow
-    calc T n ^ 312500000 ≤ (1 + ∑ i ∈ Finset.range N, T i ^ 312500000) * 1 := by omega
-      _ ≤ _ := Nat.mul_le_mul_left _ h2
+    calc T n ^ 312500000 ≤ 1 + ∑ i ∈ Finset.range N, T i ^ 312500000 :=
+          le_trans h1 (Nat.le_add_left _ _)
+      _ ≤ (1 + ∑ i ∈ Finset.range N, T i ^ 312500000) * 2 ^ (150734653 * n) :=
+          Nat.le_mul_of_pos_right _ (Nat.pos_pow_of_pos _ (by norm_num))
   · have h := hN n (by omega)
     rw [show a + ((4823508896 : ℝ) / 10000000000 - a) = 4823508896 / 10000000000 by ring] at h
     have hpow : (T n : ℝ) ^ 312500000 ≤ ((2 : ℝ) ^ ((4823508896 : ℝ) / 10000000000 * n)) ^ 312500000 := pow_le_pow_left₀ (by positivity) h 100000000
@@ -889,8 +891,9 @@ theorem r3_bigO_of {T : ℕ → ℕ} {a : ℝ} (hT : r3TmN T a) (ha : a < 482350
     have e : (4823508896 : ℝ) / 10000000000 * n * (312500000 : ℕ) = ((150734653 * n : ℕ) : ℝ) := by push_cast; ring
     rw [e, Real.rpow_natCast] at hpow
     have : T n ^ 312500000 ≤ 2 ^ (150734653 * n) := by exact_mod_cast hpow
-    calc T n ^ 312500000 ≤ 1 * 2 ^ (150734653 * n) := by omega
-      _ ≤ _ := Nat.mul_le_mul_right _ (by omega)
+    calc T n ^ 312500000 ≤ 1 * 2 ^ (150734653 * n) := by simpa using this
+      _ ≤ (1 + ∑ i ∈ Finset.range N, T i ^ 312500000) * 2 ^ (150734653 * n) :=
+          Nat.mul_le_mul_right _ (Nat.le_add_right _ _)
 
 /-! ## 7. Rate Bounds for All `LM08-R5` Subroutines (`≤ r3AC < 4823508896 / 10000000000`) -/
 
