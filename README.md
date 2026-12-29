@@ -1,13 +1,15 @@
-# Subset Sum in time O(2^(0.48235089 n)), in Lean
+Un-rounding of Harsha Matta's Lean Verified 0.48235089. This is not new mathematics: Matta's proof internally establishes r3AC = 0.4823508895, below the declared 0.48235089. This fork changes only the final declared constant to 0.4823508896. Full credit: Harsha Matta, building on Yilin Liu (Exact Subset Sum Counting, 17 Dec 2026), XYSkywalker, and the lineage credited upstream. Submitter: Moshe Barak (moshe48372), with AI assistance (Muse). If the board prefers the tighter constant be submitted by Matta himself, we are happy to withdraw in his favour.
+
+# Subset Sum in time O(2^(0.4823508896 n)), in Lean
 
 A Lean 4 proof of
 
 ```lean
-theorem Race.bound : BigOSpeedrun.SubsetSum.SolvedInTime ((48235089 : Rat) / 100000000)
+theorem Race.bound : BigOSpeedrun.SubsetSum.SolvedInTime ((4823508896 : Rat) / 10000000000)
 ```
 
 for the Subset Sum board of [bigospeedrun.com](https://bigospeedrun.com/subset-sum):
-a randomized word-RAM program that runs in time `O(2^((48235089/100000000) n)) = O(2^(0.48235089 n))`
+a randomized word-RAM program that runs in time `O(2^((4823508896/10000000000) n)) = O(2^(0.4823508896 n))`
 on every random outcome and answers correctly with probability at least `2/3`, strictly
 surpassing the `0.48236` (`12059/25000`) bound.
 
@@ -25,7 +27,7 @@ Building on Yilin Liu (icekylinx), «Exact Subset Sum Counting» (17 December 20
 (`12059/25000`) formalization, this submission replaces the discrete-regime symmetric join
 with a **zero-regime, zero-kink `dp`-balanced asymmetric `(j₁ ≠ j₂, m₁)` Oriented-Join
 Alias Finder** at `μ = 1/3` paired with the **Harmonic Sketch Estimator** to push
-worst-case Subset Sum strictly below `0.48236` down to `0.48235089`:
+worst-case Subset Sum strictly below `0.48236` down to `0.4823508896`:
 
 1. **Pillar A — Harmonic Sketch Estimator (`Harmonic/*` + `HL/Hs*`)**: degree-truncated
    harmonic sketch over dyadic magnitude classes (`F_hs n = ⌊11n/5⌋`, `Lm = ⌊0.4823508895 n⌋`,
@@ -42,14 +44,14 @@ worst-case Subset Sum strictly below `0.48236` down to `0.48235089`:
    `rateR_le_target`), with exact `k ↔ m - k` symmetry for the Right retained list. Runs a
    single compact word-RAM stage `l5StageC` with `L₀ = ⌊0.523223092 n⌋ + 1`,
    `capR3 n = 2^(⌊0.482350889 n⌋ + 1)`, deterministic high-deficiency block-MITM fallback
-   (`HL/Liu5Mitm`, rate `0.48200 < 0.48235089`), and exact factored checksum verdict
+   (`HL/Liu5Mitm`, rate `0.48200 < 0.4823508896`), and exact factored checksum verdict
    (`HL/Liu5Dec`) bridged to Pillar A at phase modulus `Q`.
 3. **Self-contained word-RAM assembly (`Numbers/R3Par`, `HL/R3Ini`, `HL/R3Top`,
    `Assembly/R3Err`, `Assembly/R3Final`, `HL/DpC`, `HL/Dp2`)**: splits inputs at
-   `12 n ≤ 25 · x.bits` (exact 0/1-knapsack DP at `0.48 n < 0.48235089 n` for small inputs;
+   `12 n ≤ 25 · x.bits` (exact 0/1-knapsack DP at `0.48 n < 0.4823508896 n` for small inputs;
    word length `w ≥ 5.92 n + 7` for the main branch), proves bit-exact compilation of
    `r3MainS` to `r3FullRun`, total error `≤ 1/3`, and worst-case step count
-   `O(2^((48235089/100000000) n))`.
+   `O(2^((4823508896/10000000000) n))`.
 
 ## Credit
 
