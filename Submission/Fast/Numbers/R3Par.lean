@@ -883,7 +883,7 @@ theorem r3_bigO_of {T : ℕ → ℕ} {a : ℝ} (hT : r3TmN T a) (ha : a < 482350
     calc T n ^ 312500000 ≤ 1 + ∑ i ∈ Finset.range N, T i ^ 312500000 :=
           le_trans h1 (Nat.le_add_left _ _)
       _ ≤ (1 + ∑ i ∈ Finset.range N, T i ^ 312500000) * 2 ^ (150734653 * n) :=
-          Nat.le_mul_of_pos_right _ (Nat.pos_pow_of_pos _ (by norm_num))
+          Nat.le_mul_of_pos_right _ (by positivity)
   · have h := hN n (by omega)
     rw [show a + ((4823508896 : ℝ) / 10000000000 - a) = 4823508896 / 10000000000 by ring] at h
     have hpow : (T n : ℝ) ^ 312500000 ≤ ((2 : ℝ) ^ ((4823508896 : ℝ) / 10000000000 * n)) ^ 312500000 := pow_le_pow_left₀ (by positivity) h 100000000
