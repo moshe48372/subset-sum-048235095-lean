@@ -50,7 +50,10 @@ Un-rounding of Harsha Matta's Lean Verified 0.48235089. This is not new mathemat
   Chiikabu Labs, with emre9690's time analysis).
 -/
 
-theorem Race.bound : BigOSpeedrun.SubsetSum.SolvedInTime ((150734653 : Rat) / 312500000) :=
-  solved
+theorem Race.bound : BigOSpeedrun.SubsetSum.SolvedInTime ((150734653 : Rat) / 312500000) := by
+  have h : ((150734653 : Rat) / 312500000) = ((4823508896 : Rat) / 10000000000) := by
+    norm_num
+  rw [h]
+  exact solved
 
 #print axioms Race.bound
