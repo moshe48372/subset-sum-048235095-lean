@@ -868,6 +868,8 @@ noncomputable def r3AC : ℝ := 4823508895 / 10000000000
 
 theorem r3AC_lt : r3AC < 4823508896 / 10000000000 := by unfold r3AC; norm_num
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 1600000 in
 theorem r3_bigO_of {T : ℕ → ℕ} {a : ℝ} (hT : r3TmN T a) (ha : a < 4823508896 / 10000000000) :
     BigOSpeedrun.SubsetSum.BigO T ((4823508896 : Rat) / 10000000000) := by
   have hε : 0 < (4823508896 : ℝ) / 10000000000 - a := by linarith
@@ -886,8 +888,8 @@ theorem r3_bigO_of {T : ℕ → ℕ} {a : ℝ} (hT : r3TmN T a) (ha : a < 482350
           Nat.le_mul_of_pos_right _ (by positivity)
   · have h := hN n (by omega)
     rw [show a + ((4823508896 : ℝ) / 10000000000 - a) = 4823508896 / 10000000000 by ring] at h
-    have hpow : (T n : ℝ) ^ 312500000 ≤ ((2 : ℝ) ^ ((4823508896 : ℝ) / 10000000000 * n)) ^ 312500000 := pow_le_pow_left₀ (by positivity) h 100000000
-    rw [← Real.rpow_natCast ((2 : ℝ) ^ _), ← Real.rpow_mul (by norm_num)] at hpow
+    have hpow : (T n : ℝ) ^ 312500000 ≤ ((2 : ℝ) ^ ((4823508896 : ℝ) / 10000000000 * n)) ^ 312500000 := pow_le_pow_left₀ (Nat.cast_nonneg _) h 312500000
+    rw [← Real.rpow_natCast ((2 : ℝ) ^ _), ← Real.rpow_mul (show (0 : ℝ) ≤ 2 by norm_num)] at hpow
     have e : (4823508896 : ℝ) / 10000000000 * n * (312500000 : ℕ) = ((150734653 * n : ℕ) : ℝ) := by push_cast; ring
     rw [e, Real.rpow_natCast] at hpow
     have : T n ^ 312500000 ≤ 2 ^ (150734653 * n) := by exact_mod_cast hpow
